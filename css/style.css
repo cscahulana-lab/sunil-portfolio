@@ -549,11 +549,21 @@ section h2::after {
 
 .skill-progress {
     height: 100%;
-    width: 0;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
     background: linear-gradient(to right, #e65100, #ff8f00, #ffca28);
     border-radius: 30px;
-    transition: width 1.5s ease;
+    transition: transform 1.5s ease;
     box-shadow: 0 2px 8px rgba(255, 143, 0, 0.4);
+}
+
+.skill-progress.html      { width: 90%; }
+.skill-progress.css       { width: 80%; }
+.skill-progress.javascript{ width: 60%; }
+
+.skill-progress.visible {
+    transform: scaleX(1);
 }
 
 
