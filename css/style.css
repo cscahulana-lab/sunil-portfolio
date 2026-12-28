@@ -297,16 +297,7 @@ section h2::after {
     font-weight: 700;
 }
 
-#typing-text::after {
-    content: "|";
-    color: var(--primary);
-    margin-left: 2px;
-    animation: blink 0.8s step-end infinite;
-}
 
-@keyframes blink {
-    50% { opacity: 0; }
-}
 #home::before {
     content: "✦";
     position: absolute;
@@ -347,14 +338,6 @@ section h2::after {
     margin-bottom: 18px;
     color: var(--brown);
     text-shadow: 0 3px 10px rgba(62, 39, 35, 0.12);
-}
-
-#home h2 {
-    font-size: 32px;
-    color: var(--primary-dark);
-    margin-bottom: 20px;
-    min-height: 80px;
-    font-weight: 700;
 }
 
 .hero-description {
@@ -1238,10 +1221,7 @@ body.dark-mode #home h1 {
     text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
 }
 
-body.dark-mode #home h2 {
-    color: #ff9800;
-    text-shadow: 0 0 15px rgba(255, 152, 0, 0.15);
-}
+
 
 body.dark-mode .hero-small-text,
 body.dark-mode .hero-description {
@@ -1574,9 +1554,7 @@ body.dark-mode #scroll-top {
         font-size: 55px;
     }
 
-    #home h2 {
-        font-size: 27px;
-    }
+    
 
     .hero-image {
         flex: 0 0 250px;
@@ -1694,11 +1672,7 @@ body.dark-mode #scroll-top {
         margin-bottom: 10px;
     }
 
-    #home h2 {
-        font-size: 25px;
-        min-height: 65px;
-        margin-bottom: 12px;
-    }
+    
 
     .hero-description {
         margin-left: auto;
@@ -1811,14 +1785,7 @@ body.dark-mode #scroll-top {
     margin-left: auto;
     margin-right: auto;
 }
-    .contact-links {
-        flex-direction: column;
-    }
-
-    .contact-btn {
-        text-align: center;
-        width: 100%;
-    }
+   
 
     /* Scroll top */
     #scroll-top {
@@ -1863,7 +1830,33 @@ body.dark-mode #scroll-top {
         font-size: 21px;
     }
 }
+.hero-role {
+    font-size: 32px;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+    min-height: 80px;
+    font-weight: 700;
+}
 
+body.dark-mode .hero-role {
+    color: #ff9800;
+}
+
+@media (max-width: 900px) {
+    .hero-role { font-size: 27px; }
+}
+
+@media (max-width: 700px) {
+    .hero-role {
+        font-size: 25px;
+        min-height: 65px;
+        margin-bottom: 12px;
+    }
+}
+
+@media (max-width: 400px) {
+    .hero-role { font-size: 22px; }
+}
 
 /* =========================================================
    37. RESPONSIVE — SMALL MOBILE (≤ 400px)
@@ -1875,9 +1868,7 @@ body.dark-mode #scroll-top {
         font-size: 42px;
     }
 
-    #home h2 {
-        font-size: 22px;
-    }
+    
 
     .hero-image img {
         width: 165px;
