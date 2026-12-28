@@ -42,7 +42,7 @@
 .btn-ghost {
     background: transparent;
     color: #3e2723;
-    border: 2px dashed #6d4c41;
+    border: 2px outset #6d4c41;
 }
 
 .btn-ghost:hover {
