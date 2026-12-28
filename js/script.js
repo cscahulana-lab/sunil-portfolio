@@ -151,7 +151,18 @@ function animateSkills() {
         });
     }
 }
+const skillsObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+            skillProgress.forEach(function (bar) {
+                bar.classList.add("visible");
+            });
+            skillsObserver.disconnect();
+        }
+    });
+}, { threshold: 0.3 });
 
+if (skillsSection) skillsObserver.observe(skillsSection);
 // Fires on load (for #skills anchor / tall screens) and on scroll
 window.addEventListener("load", animateSkills);
 window.addEventListener("scroll", animateSkills);
