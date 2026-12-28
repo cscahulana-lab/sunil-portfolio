@@ -5,22 +5,76 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Sunil | Web Developer</title>
+    <!-- ============ PRIMARY META ============ -->
+    <title>Sunil | Frontend Developer — HTML, CSS &amp; JavaScript</title>
+    <meta name="description"
+          content="Sunil is a frontend web developer from India building responsive websites and web apps with HTML, CSS and JavaScript. Explore projects like Suvichar Maker, Shree Radhe Shyam and AstroShree.">
+    <meta name="author" content="Sunil">
+    <meta name="theme-color" content="#ff8f00">
+    <link rel="canonical" href="https://cscahulana-lab.github.io/sunil-portfolio/">
 
+    <!-- ============ OPEN GRAPH (WhatsApp / LinkedIn preview) ============ -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Sunil | Frontend Developer">
+    <meta property="og:description"
+          content="Frontend developer building responsive web apps with HTML, CSS &amp; JavaScript.">
+    <meta property="og:url" content="https://cscahulana-lab.github.io/sunil-portfolio/">
+    <meta property="og:image"
+          content="https://cscahulana-lab.github.io/sunil-portfolio/images/og-cover.jpg">
+
+    <!-- ============ TWITTER ============ -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sunil | Frontend Developer">
+    <meta name="twitter:description"
+          content="Frontend developer building responsive web apps with HTML, CSS &amp; JavaScript.">
+
+    <!-- ============ FAVICON ============ -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+    <!-- ============ STYLES ============ -->
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- ============ STRUCTURED DATA (Google को पेज का context) ============ -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sunil",
+        "url": "https://cscahulana-lab.github.io/sunil-portfolio/",
+        "jobTitle": "Frontend Developer",
+        "email": "mailto:cscahulana@gmail.com",
+        "knowsAbout": ["HTML", "CSS", "JavaScript", "Responsive Web Design"],
+        "sameAs": [
+            "https://github.com/skbanilchopra"
+        ]
+    }
+    </script>
 </head>
 
 <body>
 
-    <!-- Header -->
+    <!-- ============ SKIP LINK (keyboard users के लिए) ============ -->
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+
+    <!-- ================================================================
+         HEADER / NAVIGATION
+    ================================================================ -->
     <header>
-        <nav>
+        <nav aria-label="Main navigation">
+
             <div class="logo">
                 Sunil
             </div>
-<button id="menu-toggle" aria-label="Open menu">
-            ☰
-        </button>
+
+            <button id="menu-toggle"
+                    type="button"
+                    aria-label="Open menu"
+                    aria-expanded="false"
+                    aria-controls="nav-menu">
+                ☰
+            </button>
+
             <ul id="nav-menu">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
@@ -28,495 +82,481 @@
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-            <button id="theme-toggle">🌙 Dark Mode</button>
+
+            <button id="theme-toggle"
+                    type="button"
+                    aria-label="Toggle dark mode"
+                    aria-pressed="false">
+                <span>🌙 Dark Mode</span>
+            </button>
+
         </nav>
     </header>
 
 
-    <!-- Hero Section -->
-    <section id="home">
-
-    <div class="hero-content">
-
-        <p class="hero-small-text">
-            Hello, I'm
-        </p>
-
-        <h1>
-            Sunil
-        </h1>
-
-        <h2 id="typing-text">
-            I'm a Web Developer
-        </h2>
-
-        <p class="hero-description">
-            I am learning HTML, CSS and JavaScript
-            and building modern web projects.
-        </p>
-
-        <div class="hero-buttons">
-            <a href="#projects">View My Work</a>
-            <a href="#contact">Contact Me</a>
-            <a href="files/Sunil-Resume.pdf" download class="resume-btn">
-    📄 Download Resume
-</a>
-        </div>
-
-    </div>
-
-
-    <div class="hero-image">
-    <img src="images/sunil.jpeg" alt="Sunil - Web Developer">
-</div>
-
-</section>
-    
-
-
-    <!-- About Section -->
-    <section id="about">
-
-        <h2>About Me</h2>
-
-        <p>
-            Hello! My name is Sunil.
-            I am a beginner web developer learning
-            HTML, CSS and JavaScript.
-        </p>
-
-    </section>
-
-
-    <!-- Skills Section -->
-    <section id="skills">
-
-    <h2>My Skills</h2>
-
-    <div class="skills-container">
-
-        <div class="skill">
-            <div class="skill-info">
-                <span>HTML</span>
-                <span>90%</span>
-            </div>
-
-            <div class="skill-bar">
-                <div class="skill-progress html" data-width="90%"></div>
-            </div>
-        </div>
-
-
-        <div class="skill">
-            <div class="skill-info">
-                <span>CSS</span>
-                <span>80%</span>
-            </div>
-
-            <div class="skill-bar">
-                <div class="skill-progress css" data-width="80%"></div>
-        </div>
-
-
-        <div class="skill">
-            <div class="skill-info">
-                <span>JavaScript</span>
-                <span>60%</span>
-            </div>
-
-            <div class="skill-bar">
-                <div class="skill-progress javascript" data-width="60%"></div>
-            </div>
-        </div>
-
-    </div>
-
-</section>
-
-
-    <!-- Projects Section -->
-   <section id="projects">
-
-    <h2>My Projects</h2>
-
-    <div class="projects-container">
-
-        <!-- Project 1 -->
-        <div class="project-card">
-
-    <div class="project-icon">
-        🕉️
-    </div>
-
-    <h3>Suvichar Maker</h3>
-
-    <p>
-        A Hindi Suvichar maker web application
-        for creating beautiful quote cards
-        and sharing them easily.
-    </p>
-
-    <div class="project-tech">
-        <span>HTML</span>
-        <span>CSS</span>
-        <span>JavaScript</span>
-    </div>
-
-    <a
-        href="https://skbanilchopra.github.io/shree-radhe-shyam/maker.html"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="project-btn"
-    >
-        Live Demo ↗
-    </a>
-
-</div>
-        <!-- Project 2 -->
-       <div class="project-card">
-
-    <div class="project-icon">
-        🕉️
-    </div>
-
-    <h3>Shree Radhe Shyam</h3>
-
-    <p>
-        A devotional web platform featuring
-        Bhajans, Aarti, Wallpapers, Suvichar Maker
-        and Digital Jap Mala.
-    </p>
-
-    <div class="project-tech">
-        <span>HTML</span>
-        <span>CSS</span>
-        <span>JavaScript</span>
-    </div>
-
-    <a
-        href="https://skbanilchopra.github.io/shree-radhe-shyam/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="project-btn"
-    >
-        Live Website ↗
-    </a>
-
-    <a
-        href="https://github.com/skbanilchopra/shree-radhe-shyam"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="project-btn"
-    >
-        GitHub Code ↗
-    </a>
-
-</div>
-
-        <!-- Project 3 -->
-        <div class="project-card">
-
-    <div class="project-icon">
-        🔮
-    </div>
-
-    <h3>AstroShree</h3>
-
-    <p>
-        An astrology-focused web project
-        created to provide an online experience
-        for astrology-related services and information.
-    </p>
-
-    <div class="project-tech">
-        <span>HTML</span>
-        <span>CSS</span>
-        <span>JavaScript</span>
-    </div>
-
-    <a
-        href="https://skb.liveblog365.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="project-btn"
-    >
-        Live Website ↗
-    </a>
-
-</div>
-    
-           </div>
-
-    </div>
-
-</section>
-
-<section id="contact">
-
-    <div class="contact-heading">
-
-        <p class="section-tag">✦ GET IN TOUCH ✦</p>
-
-        <h2>Let's Connect</h2>
-
-        <p class="contact-subtitle">
-            Have a project, idea or question?
-            I'd love to hear from you.
-        </p>
-
-    </div>
-
-
-    <div class="contact-container">
-
-
-        <!-- LEFT SIDE -->
-
-        <div class="contact-info">
-
-            <div class="contact-info-card">
-
-                <div class="contact-icon">
-                    📧
-                </div>
-
-                <div>
-                    <h3>Email</h3>
-
-                    <a href="mailto:cscahulana@gmail.com">
-                        cscahulana@gmail.com
+    <main id="main">
+
+        <!-- ================================================================
+             HERO SECTION
+        ================================================================ -->
+        <section id="home" aria-labelledby="hero-heading">
+
+            <div class="hero-content">
+
+                <p class="hero-small-text">
+                    Hello, I'm
+                </p>
+
+                <h1 id="hero-heading">
+                    Sunil
+                </h1>
+
+                <h2 id="typing-text">
+                    I'm a Web Developer
+                </h2>
+
+                <p class="hero-description">
+                    I am learning HTML, CSS and JavaScript
+                    and building modern web projects.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        View My Work
+                    </a>
+
+                    <a href="#contact" class="btn btn-secondary">
+                        Contact Me
+                    </a>
+
+                    <a href="files/Sunil-Resume.pdf"
+                       download
+                       class="btn btn-ghost resume-btn">
+                        📄 Download Resume
                     </a>
                 </div>
 
             </div>
 
+            <div class="hero-image">
+                <img src="images/sunil.jpeg"
+                     alt="Sunil — Frontend Web Developer"
+                     width="400"
+                     height="400"
+                     loading="eager"
+                     fetchpriority="high">
+            </div>
 
-            <div class="contact-info-card">
+        </section>
 
-                <div class="contact-icon">
-                    💬
+
+        <!-- ================================================================
+             ABOUT SECTION
+        ================================================================ -->
+        <section id="about" aria-labelledby="about-heading">
+
+            <h2 id="about-heading">About Me</h2>
+
+            <p>
+                Hello! My name is Sunil. I am a frontend web developer
+                from India who enjoys turning ideas into clean,
+                responsive websites.
+            </p>
+
+            <p>
+                I work with HTML, CSS and JavaScript, and I have built
+                several live projects — from a devotional platform to an
+                astrology web app. I am currently open to freelance work
+                and junior frontend opportunities.
+            </p>
+
+        </section>
+
+
+        <!-- ================================================================
+             SKILLS SECTION
+        ================================================================ -->
+        <section id="skills" aria-labelledby="skills-heading">
+
+            <h2 id="skills-heading">My Skills</h2>
+
+            <div class="skills-container">
+
+                <!-- HTML -->
+                <div class="skill">
+                    <div class="skill-info">
+                        <span>HTML</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress html" data-width="90%"></div>
+                    </div>
                 </div>
 
-                <div>
-                    <h3>WhatsApp</h3>
+                <!-- CSS -->
+                <div class="skill">
+                    <div class="skill-info">
+                        <span>CSS</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress css" data-width="80%"></div>
+                    </div>
+                </div>
 
-                    <a
-                        href="https://wa.me/918814867940"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        Chat with me
-                    </a>
+                <!-- JavaScript -->
+                <div class="skill">
+                    <div class="skill-info">
+                        <span>JavaScript</span>
+                        <span>60%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress javascript" data-width="60%"></div>
+                    </div>
                 </div>
 
             </div>
 
-
-           
-
-</div>
+        </section>
 
 
-            <div class="contact-availability">
+        <!-- ================================================================
+             PROJECTS SECTION
+        ================================================================ -->
+        <section id="projects" aria-labelledby="projects-heading">
 
-                <span class="status-dot"></span>
+            <h2 id="projects-heading">My Projects</h2>
 
-                <div>
-                    <strong>Available for projects</strong>
+            <div class="projects-container">
+
+                <!-- ---------- Project 1 ---------- -->
+                <article class="project-card">
+
+                    <div class="project-icon" aria-hidden="true">
+                        🕉️
+                    </div>
+
+                    <h3>Suvichar Maker</h3>
 
                     <p>
-                        I'm open to web development
-                        opportunities and freelance projects.
+                        A Hindi Suvichar maker web application for
+                        creating beautiful quote cards and sharing them
+                        easily.
                     </p>
+
+                    <div class="project-tech">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://skbanilchopra.github.io/shree-radhe-shyam/maker.html"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="project-btn">
+                            Live Demo ↗
+                        </a>
+                    </div>
+
+                </article>
+
+
+                <!-- ---------- Project 2 ---------- -->
+                <article class="project-card">
+
+                    <div class="project-icon" aria-hidden="true">
+                        🕉️
+                    </div>
+
+                    <h3>Shree Radhe Shyam</h3>
+
+                    <p>
+                        A devotional web platform featuring Bhajans,
+                        Aarti, Wallpapers, Suvichar Maker and a
+                        Digital Jap Mala.
+                    </p>
+
+                    <div class="project-tech">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://skbanilchopra.github.io/shree-radhe-shyam/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="project-btn">
+                            Live Website ↗
+                        </a>
+
+                        <a href="https://github.com/skbanilchopra/shree-radhe-shyam"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="project-btn">
+                            GitHub Code ↗
+                        </a>
+                    </div>
+
+                </article>
+
+
+                <!-- ---------- Project 3 ---------- -->
+                <article class="project-card">
+
+                    <div class="project-icon" aria-hidden="true">
+                        🔮
+                    </div>
+
+                    <h3>AstroShree</h3>
+
+                    <p>
+                        An astrology-focused web project created to
+                        provide an online experience for
+                        astrology-related services and information.
+                    </p>
+
+                    <div class="project-tech">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="https://skb.liveblog365.com/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="project-btn">
+                            Live Website ↗
+                        </a>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================================================
+             CONTACT SECTION
+        ================================================================ -->
+        <section id="contact" aria-labelledby="contact-heading">
+
+            <div class="contact-heading">
+
+                <p class="section-tag">✦ GET IN TOUCH ✦</p>
+
+                <h2 id="contact-heading">Let's Connect</h2>
+
+                <p class="contact-subtitle">
+                    Have a project, idea or question?
+                    I'd love to hear from you.
+                </p>
+
+            </div>
+
+
+            <div class="contact-container">
+
+                <!-- ---------- LEFT SIDE: contact info ---------- -->
+                <div class="contact-info">
+
+                    <div class="contact-info-card">
+                        <div class="contact-icon" aria-hidden="true">📧</div>
+                        <div>
+                            <h3>Email</h3>
+                            <a href="mailto:cscahulana@gmail.com">
+                                cscahulana@gmail.com
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-card">
+                        <div class="contact-icon" aria-hidden="true">💬</div>
+                        <div>
+                            <h3>WhatsApp</h3>
+                            <a href="https://wa.me/918814867940"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Chat with me
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-availability">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <div>
+                            <strong>Available for projects</strong>
+                            <p>
+                                I'm open to web development opportunities
+                                and freelance projects.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- ---------- RIGHT SIDE: contact form ---------- -->
+                <div class="contact-form-card">
+
+                    <form id="contact-form" novalidate>
+
+                        <!-- NAME -->
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+
+                            <div class="input-wrapper">
+                                <span class="input-icon" aria-hidden="true">👤</span>
+                                <input type="text"
+                                       id="name"
+                                       name="name"
+                                       placeholder="Enter your name"
+                                       autocomplete="name"
+                                       required>
+                            </div>
+
+                            <span id="name-error"
+                                  class="error-message"
+                                  role="alert"
+                                  aria-live="polite"></span>
+                        </div>
+
+                        <!-- WHATSAPP -->
+                        <div class="form-group">
+                            <label for="whatsapp">WhatsApp Number</label>
+
+                            <div class="input-wrapper">
+                                <span class="input-icon" aria-hidden="true">💬</span>
+                                <input type="tel"
+                                       id="whatsapp"
+                                       name="whatsapp"
+                                       placeholder="Enter your WhatsApp number"
+                                       inputmode="numeric"
+                                       autocomplete="tel"
+                                       required>
+                            </div>
+
+                            <span id="whatsapp-error"
+                                  class="error-message"
+                                  role="alert"
+                                  aria-live="polite"></span>
+                        </div>
+
+                        <!-- EMAIL -->
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+
+                            <div class="input-wrapper">
+                                <span class="input-icon" aria-hidden="true">✉️</span>
+                                <input type="email"
+                                       id="email"
+                                       name="email"
+                                       placeholder="Enter your email"
+                                       autocomplete="email"
+                                       required>
+                            </div>
+
+                            <span id="email-error"
+                                  class="error-message"
+                                  role="alert"
+                                  aria-live="polite"></span>
+                        </div>
+
+                        <!-- MESSAGE -->
+                        <div class="form-group">
+
+                            <div class="message-label">
+                                <label for="message">Your Message</label>
+                                <span id="message-count">0 / 500</span>
+                            </div>
+
+                            <textarea id="message"
+                                      name="message"
+                                      rows="6"
+                                      maxlength="500"
+                                      placeholder="Write your message..."
+                                      required></textarea>
+
+                            <span id="message-error"
+                                  class="error-message"
+                                  role="alert"
+                                  aria-live="polite"></span>
+                        </div>
+
+                        <!-- SUBMIT -->
+                        <button type="submit" id="contact-submit">
+                            <span id="submit-text">🚀 Send Message</span>
+                            <span id="submit-loader" class="submit-loader">
+                                Sending...
+                            </span>
+                        </button>
+
+                        <!-- SUCCESS / STATUS -->
+                        <div id="form-success"
+                             class="form-success"
+                             role="status"
+                             aria-live="polite"></div>
+
+                    </form>
+
                 </div>
 
             </div>
 
-        </div>
+        </section>
+
+    </main>
 
 
-        <!-- RIGHT SIDE -->
-
-        <div class="contact-form-card">
-
-            <form id="contact-form">
-
-
-                <!-- NAME -->
-
-                <div class="form-group">
-
-                    <label for="name">
-                        Your Name
-                    </label>
-
-                    <div class="input-wrapper">
-
-                        <span class="input-icon">
-                            👤
-                        </span>
-
-                        <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            placeholder="Enter your name"
-                            autocomplete="name"
-                        >
-
-                    </div>
-
-                    <span
-                        id="name-error"
-                        class="error-message"
-                    ></span>
-
-                </div>
-
-<div class="form-group">
-
-    <label for="whatsapp">
-        WhatsApp Number
-    </label>
-
-    <div class="input-wrapper">
-
-        <span class="input-icon">
-            💬
-        </span>
-
-        <input
-            type="tel"
-            id="whatsapp"
-            name="whatsapp"
-            placeholder="Enter your WhatsApp number"
-            maxlength="10"
-            inputmode="numeric"
-            autocomplete="tel"
-        >
-
-    </div>
-
-    <span
-        id="whatsapp-error"
-        class="error-message"
-    ></span>
-
-</div>
-                <!-- EMAIL -->
-
-                <div class="form-group">
-
-                    <label for="email">
-                        Email Address
-                    </label>
-
-                    <div class="input-wrapper">
-
-                        <span class="input-icon">
-                            ✉️
-                        </span>
-
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="Enter your email"
-                            autocomplete="email"
-                        >
-
-                    </div>
-
-                    <span
-                        id="email-error"
-                        class="error-message"
-                    ></span>
-
-                </div>
-
-
-                <!-- MESSAGE -->
-
-                <div class="form-group">
-
-                    <div class="message-label">
-
-                        <label for="message">
-                            Your Message
-                        </label>
-
-                        <span id="message-count">
-                            0 / 500
-                        </span>
-
-                    </div>
-
-                    <textarea
-                        id="message"
-                        name="message"
-                        rows="6"
-                        maxlength="500"
-                        placeholder="Write your message..."
-                    ></textarea>
-
-                    <span
-                        id="message-error"
-                        class="error-message"
-                    ></span>
-
-                </div>
-
-
-                <!-- SUBMIT -->
-
-                <button
-                    type="submit"
-                    id="contact-submit"
-                >
-
-                    <span id="submit-text">
-                        🚀 Send Message
-                    </span>
-
-                    <span
-                        id="submit-loader"
-                        class="submit-loader"
-                    >
-                        Sending...
-                    </span>
-
-                </button>
-
-
-                <!-- SUCCESS -->
-
-                <div
-                    id="form-success"
-                    class="form-success"
-                ></div>
-
-            </form>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-    <!-- Footer -->
+    <!-- ================================================================
+         FOOTER
+    ================================================================ -->
     <footer>
 
         <p>
-    © <span id="current-year"></span> Sunil. All Rights Reserved.
-</p>
+            © <span id="current-year"></span> Sunil. All Rights Reserved.
+        </p>
+
+        <ul class="footer-social" aria-label="Social links">
+            <li>
+                <a href="https://github.com/skbanilchopra"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="GitHub profile">
+                    GitHub
+                </a>
+            </li>
+            <li>
+                <a href="mailto:cscahulana@gmail.com"
+                   aria-label="Send email">
+                    Email
+                </a>
+            </li>
+            <li>
+                <a href="https://wa.me/918814867940"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Chat on WhatsApp">
+                    WhatsApp
+                </a>
+            </li>
+        </ul>
 
     </footer>
 
-    <button id="scroll-top" aria-label="Scroll to top">
+
+    <!-- ============ SCROLL TO TOP ============ -->
+    <button id="scroll-top" type="button" aria-label="Scroll to top">
         ↑
     </button>
+
+
+    <!-- ============ SCRIPTS ============ -->
     <script src="js/script.js"></script>
+
 </body>
 
 </html>
