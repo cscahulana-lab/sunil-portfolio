@@ -13,7 +13,7 @@
     <meta name="theme-color" content="#ff8f00">
     <link rel="canonical" href="https://cscahulana-lab.github.io/sunil-portfolio/">
 
-    <!-- ============ OPEN GRAPH (WhatsApp / LinkedIn preview) ============ -->
+    <!-- ============ OPEN GRAPH ============ -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Sunil | Frontend Developer">
     <meta property="og:description"
@@ -21,20 +21,29 @@
     <meta property="og:url" content="https://cscahulana-lab.github.io/sunil-portfolio/">
     <meta property="og:image"
           content="https://cscahulana-lab.github.io/sunil-portfolio/images/og-cover.jpg">
+    <meta property="og:image:alt" content="Sunil — Frontend Developer">
 
     <!-- ============ TWITTER ============ -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Sunil | Frontend Developer">
     <meta name="twitter:description"
           content="Frontend developer building responsive web apps with HTML, CSS &amp; JavaScript.">
+    <meta name="twitter:image"
+          content="https://cscahulana-lab.github.io/sunil-portfolio/images/og-cover.jpg">
 
     <!-- ============ FAVICON ============ -->
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
+    <!-- ============ FONTS ============ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
     <!-- ============ STYLES ============ -->
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- ============ STRUCTURED DATA (Google को पेज का context) ============ -->
+    <!-- ============ STRUCTURED DATA ============ -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -49,11 +58,29 @@
         ]
     }
     </script>
+
+    <!-- ============ NOSCRIPT FALLBACK FOR SKILL BARS ============ -->
+    <noscript>
+        <style>
+            .skill-progress.html      { width: 90%; transform: scaleX(1); }
+            .skill-progress.css       { width: 80%; transform: scaleX(1); }
+            .skill-progress.javascript{ width: 60%; transform: scaleX(1); }
+        </style>
+    </noscript>
 </head>
 
 <body>
 
-    <!-- ============ SKIP LINK (keyboard users के लिए) ============ -->
+    <!-- ============ DARK MODE FLASH PREVENTION ============ -->
+    <script>
+        try {
+            if (localStorage.getItem("theme") === "dark") {
+                document.body.classList.add("dark-mode");
+            }
+        } catch (e) {}
+    </script>
+
+    <!-- ============ SKIP LINK ============ -->
     <a href="#main" class="skip-link">Skip to main content</a>
 
 
@@ -63,9 +90,7 @@
     <header>
         <nav aria-label="Main navigation">
 
-            <div class="logo">
-                Sunil
-            </div>
+            <div class="logo">Sunil</div>
 
             <button id="menu-toggle"
                     type="button"
@@ -103,22 +128,19 @@
 
             <div class="hero-content">
 
-                <p class="hero-small-text">
-                    Hello, I'm
-                </p>
+                <p class="hero-small-text">Hello, I'm</p>
 
-                <h1 id="hero-heading">
-                    Sunil
-                </h1>
+                <h1 id="hero-heading">Sunil</h1>
 
                 <p class="hero-role" id="typing-text">I’m a Web Developer</p>
 
                 <p class="hero-description">
-    I build responsive websites and web apps
-    with HTML, CSS &amp; JavaScript.
-</p>
+                    I build responsive websites and web apps
+                    with HTML, CSS &amp; JavaScript.
+                </p>
 
                 <div class="hero-buttons">
+
                     <a href="#projects" class="btn btn-primary">
                         View My Work
                     </a>
@@ -128,18 +150,19 @@
                     </a>
 
                     <a href="files/Sunil-Resume.pdf"
-   download
-   class="btn btn-ghost resume-btn">
-    <svg width="16" height="16" viewBox="0 0 24 24"
-         fill="none" stroke="currentColor" stroke-width="2"
-         stroke-linecap="round" stroke-linejoin="round"
-         aria-hidden="true">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-        <polyline points="7 10 12 15 17 10"></polyline>
-        <line x1="12" y1="15" x2="12" y2="3"></line>
-    </svg>
-    Download Resume
-</a>
+                       download
+                       class="btn btn-ghost resume-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round"
+                             aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Download Resume
+                    </a>
+
                 </div>
 
             </div>
@@ -238,9 +261,7 @@
                 <!-- ---------- Project 1 ---------- -->
                 <article class="project-card">
 
-                    <div class="project-icon" aria-hidden="true">
-                        🕉️
-                    </div>
+                    <div class="project-icon" aria-hidden="true">🕉️</div>
 
                     <h3>Suvichar Maker</h3>
 
@@ -271,9 +292,7 @@
                 <!-- ---------- Project 2 ---------- -->
                 <article class="project-card">
 
-                    <div class="project-icon" aria-hidden="true">
-                        🕉️
-                    </div>
+                    <div class="project-icon" aria-hidden="true">🕉️</div>
 
                     <h3>Shree Radhe Shyam</h3>
 
@@ -311,9 +330,7 @@
                 <!-- ---------- Project 3 ---------- -->
                 <article class="project-card">
 
-                    <div class="project-icon" aria-hidden="true">
-                        🔮
-                    </div>
+                    <div class="project-icon" aria-hidden="true">🔮</div>
 
                     <h3>AstroShree</h3>
 
@@ -363,7 +380,6 @@
 
             </div>
 
-
             <div class="contact-container">
 
                 <!-- ---------- LEFT SIDE: contact info ---------- -->
@@ -371,27 +387,29 @@
 
                     <div class="contact-info-card">
                         <div class="contact-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-    </svg>
-</div>
+                            <svg viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                        </div>
                         <div>
                             <h3>Email</h3>
                             <a href="mailto:cscahulana@gmail.com">
-    cscahulana@gmail.com
-</a>
+                                cscahulana@gmail.com
+                            </a>
                         </div>
                     </div>
 
                     <div class="contact-info-card">
                         <div class="contact-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-    </svg>
-</div>
+                            <svg viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                            </svg>
+                        </div>
                         <div>
                             <h3>WhatsApp</h3>
                             <a href="https://wa.me/918814867940"
@@ -427,12 +445,13 @@
 
                             <div class="input-wrapper">
                                 <span class="input-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-        <circle cx="12" cy="7" r="4"></circle>
-    </svg>
-</span>
+                                    <svg viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="2"
+                                         stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="12" cy="7" r="4"></circle>
+                                    </svg>
+                                </span>
                                 <input type="text"
                                        id="name"
                                        name="name"
@@ -453,11 +472,12 @@
 
                             <div class="input-wrapper">
                                 <span class="input-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-    </svg>
-</span>
+                                    <svg viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="2"
+                                         stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                                    </svg>
+                                </span>
                                 <input type="tel"
                                        id="whatsapp"
                                        name="whatsapp"
@@ -479,12 +499,13 @@
 
                             <div class="input-wrapper">
                                 <span class="input-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-    </svg>
-</span>
+                                    <svg viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="2"
+                                         stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                                    </svg>
+                                </span>
                                 <input type="email"
                                        id="email"
                                        name="email"
@@ -523,14 +544,15 @@
                         <!-- SUBMIT -->
                         <button type="submit" id="contact-submit">
                             <span id="submit-text">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-         stroke="currentColor" stroke-width="2"
-         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="22" y1="2" x2="11" y2="13"></line>
-        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-    </svg>
-    Send Message
-</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24"
+                                     fill="none" stroke="currentColor" stroke-width="2"
+                                     stroke-linecap="round" stroke-linejoin="round"
+                                     aria-hidden="true">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                                Send Message
+                            </span>
                             <span id="submit-loader" class="submit-loader">
                                 Sending...
                             </span>
@@ -572,10 +594,10 @@
                 </a>
             </li>
             <li>
-    <a href="mailto:cscahulana@gmail.com" aria-label="Send email">
-        Email
-    </a>
-</li>
+                <a href="mailto:cscahulana@gmail.com" aria-label="Send email">
+                    Email
+                </a>
+            </li>
             <li>
                 <a href="https://wa.me/918814867940"
                    target="_blank"
@@ -590,14 +612,11 @@
 
 
     <!-- ============ SCROLL TO TOP ============ -->
-    <button id="scroll-top" type="button" aria-label="Scroll to top">
-        ↑
-    </button>
+    <button id="scroll-top" type="button" aria-label="Scroll to top">↑</button>
 
 
     <!-- ============ SCRIPTS ============ -->
     <script src="js/script.js"></script>
 
 </body>
-
 </html>
