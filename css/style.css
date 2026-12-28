@@ -293,7 +293,17 @@ section h2::after {
         linear-gradient(135deg, #fff8e1, #ffecb3);
     overflow: hidden;
 }
+.hero-role {
+    font-size: 32px;
+    color: var(--primary-dark);
+    margin-bottom: 20px;
+    min-height: 80px;
+    font-weight: 700;
+}
 
+#typing-text::after {
+    display: none;
+}
 #home::before {
     content: "✦";
     position: absolute;
