@@ -206,6 +206,17 @@ function isValidEmail(email) {
     return emailPattern.test(email);
 }
 
+document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(btn.dataset.copy);
+            btn.textContent = "Copied!";
+            setTimeout(() => (btn.textContent = "Copy"), 1500);
+        } catch (err) {
+            btn.textContent = "Failed";
+        }
+    });
+});
 
 /* =========================================================
    CLEAR ERRORS
