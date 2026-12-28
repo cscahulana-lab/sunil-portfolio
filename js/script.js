@@ -2,6 +2,8 @@
    SUNIL PORTFOLIO — SCRIPT
    ========================================================= */
 
+"use strict";
+
 
 /* =========================
    Typing Effect
@@ -9,12 +11,15 @@
 
 const typingText = document.querySelector("#typing-text");
 
-const words = [
+const typingWords = [
     "I'm a Web Developer",
     "I'm a Frontend Developer",
     "I build websites",
     "I'm learning JavaScript"
 ];
+
+const prefersReducedMotion =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let wordIndex = 0;
 let characterIndex = 0;
@@ -23,14 +28,9 @@ let isDeleting = false;
 function typeEffect() {
     if (!typingText) return;
 
-    const currentWord = words[wordIndex];
+    const currentWord = typingWords[wordIndex];
 
-    if (isDeleting) {
-        characterIndex--;
-    } else {
-        characterIndex++;
-    }
-
+    characterIndex += isDeleting ? -1 : 1;
     typingText.textContent = currentWord.substring(0, characterIndex);
 
     if (!isDeleting && characterIndex === currentWord.length) {
@@ -41,17 +41,20 @@ function typeEffect() {
 
     if (isDeleting && characterIndex === 0) {
         isDeleting = false;
-        wordIndex++;
-        if (wordIndex === words.length) {
-            wordIndex = 0;
-        }
+        wordIndex = (wordIndex + 1) % typingWords.length;
     }
 
-    const speed = isDeleting ? 50 : 100;
-    setTimeout(typeEffect, speed);
+    setTimeout(typeEffect, isDeleting ? 50 : 100);
 }
 
-typeEffect();
+if (typingText) {
+    if (prefersReducedMotion) {
+        typingText.textContent = typingWords[0];
+    } else {
+        typingText.textContent = "";
+        typeEffect();
+    }
+}
 
 
 /* =========================
@@ -134,38 +137,21 @@ if (menuToggle && navMenu) {
 
 const skillsSection = document.querySelector("#skills");
 const skillProgress = document.querySelectorAll(".skill-progress");
-let skillsAnimated = false;
 
-function animateSkills() {
-    if (skillsAnimated || !skillsSection) return;
-
-    const sectionPosition = skillsSection.getBoundingClientRect().top;
-    const screenPosition = window.innerHeight;
-
-    if (sectionPosition < screenPosition - 100) {
-        skillsAnimated = true;
-
-        skillProgress.forEach(function (skill) {
-            const targetWidth = skill.dataset.width;
-            skill.style.width = targetWidth;
+if (skillsSection && skillProgress.length) {
+    const skillsObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                skillProgress.forEach(function (bar) {
+                    bar.classList.add("visible");
+                });
+                skillsObserver.disconnect();
+            }
         });
-    }
-}
-const skillsObserver = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-            skillProgress.forEach(function (bar) {
-                bar.classList.add("visible");
-            });
-            skillsObserver.disconnect();
-        }
-    });
-}, { threshold: 0.3 });
+    }, { threshold: 0.3 });
 
-if (skillsSection) skillsObserver.observe(skillsSection);
-// Fires on load (for #skills anchor / tall screens) and on scroll
-window.addEventListener("load", animateSkills);
-window.addEventListener("scroll", animateSkills);
+    skillsObserver.observe(skillsSection);
+}
 
 
 /* =========================================================
@@ -281,7 +267,7 @@ if (contactForm) {
         /* ---------- CUSTOMER WHATSAPP ---------- */
         let customerWhatsapp = whatsappInput.value.trim().replace(/\D/g, "");
 
-        // Handle accidentally pasted country code (e.g. "91" prefix on 12 digits)
+        // Handle accidentally pasted country code ("91" prefix on 12 digits)
         if (customerWhatsapp.length === 12 && customerWhatsapp.startsWith("91")) {
             customerWhatsapp = customerWhatsapp.slice(2);
         }
@@ -347,19 +333,23 @@ Sent from Sunil Portfolio`;
         const whatsappURL =
             `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
-        /* ---------- OPEN WHATSAPP ---------- */
+        /* ---------- OPEN WHATSAPP (synchronously, inside click) ---------- */
+        window.open(whatsappURL, "_blank", "noopener,noreferrer");
+
+        /* ---------- UI CLEANUP ---------- */
         setTimeout(function () {
             submitButton.disabled = false;
             submitButton.classList.remove("loading");
-
-            window.open(whatsappURL, "_blank", "noopener,noreferrer");
 
             formSuccess.textContent = "✅ WhatsApp is opening with your details.";
             formSuccess.classList.add("show");
 
             contactForm.reset();
-            messageCount.textContent = "0 / 500";
-            messageCount.style.color = "";
+
+            if (messageCount) {
+                messageCount.textContent = "0 / 500";
+                messageCount.style.color = "";
+            }
 
             setTimeout(function () {
                 formSuccess.classList.remove("show");
@@ -397,25 +387,31 @@ if (scrollTopButton) {
 const sections = document.querySelectorAll("section");
 const navLinks = document.querySelectorAll("#nav-menu a");
 
-window.addEventListener("scroll", function () {
-    let currentSection = "";
+if (sections.length && navLinks.length) {
+    window.addEventListener("scroll", function () {
+        let currentSection = "";
 
-    sections.forEach(function (section) {
-        const sectionTop = section.offsetTop;
+        sections.forEach(function (section) {
+            const sectionTop = section.offsetTop;
 
-        if (window.scrollY >= sectionTop - 200) {
-            currentSection = section.getAttribute("id");
-        }
+            if (window.scrollY >= sectionTop - 200) {
+                currentSection = section.getAttribute("id");
+            }
+        });
+
+        navLinks.forEach(function (link) {
+            const isActive = link.getAttribute("href") === "#" + currentSection;
+
+            link.classList.toggle("active", isActive);
+
+            if (isActive) {
+                link.setAttribute("aria-current", "page");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+        });
     });
-
-    navLinks.forEach(function (link) {
-        link.classList.remove("active");
-
-        if (link.getAttribute("href") === "#" + currentSection) {
-            link.classList.add("active");
-        }
-    });
-});
+}
 
 
 /* =========================
