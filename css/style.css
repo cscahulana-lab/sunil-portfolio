@@ -962,7 +962,12 @@ section h2::after {
 #contact-submit.loading #submit-loader {
     display: inline-block;
 }
-
+#submit-text {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
 .form-success {
     display: none;
     margin-top: 15px;
