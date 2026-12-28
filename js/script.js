@@ -1,3 +1,8 @@
+/* =========================================================
+   SUNIL PORTFOLIO — SCRIPT
+   ========================================================= */
+
+
 /* =========================
    Typing Effect
 ========================= */
@@ -16,6 +21,7 @@ let characterIndex = 0;
 let isDeleting = false;
 
 function typeEffect() {
+    if (!typingText) return;
 
     const currentWord = words[wordIndex];
 
@@ -25,31 +31,23 @@ function typeEffect() {
         characterIndex++;
     }
 
-    typingText.textContent =
-        currentWord.substring(0, characterIndex);
+    typingText.textContent = currentWord.substring(0, characterIndex);
 
     if (!isDeleting && characterIndex === currentWord.length) {
-
         isDeleting = true;
-
         setTimeout(typeEffect, 1500);
-
         return;
     }
 
     if (isDeleting && characterIndex === 0) {
-
         isDeleting = false;
-
         wordIndex++;
-
         if (wordIndex === words.length) {
             wordIndex = 0;
         }
     }
 
     const speed = isDeleting ? 50 : 100;
-
     setTimeout(typeEffect, speed);
 }
 
@@ -61,39 +59,33 @@ typeEffect();
 ========================= */
 
 const themeToggle = document.querySelector("#theme-toggle");
+const themeToggleText = themeToggle ? themeToggle.querySelector("span") : null;
 
-const savedTheme = localStorage.getItem("theme");
+function applyTheme(theme) {
+    const isDark = theme === "dark";
 
-if (savedTheme === "dark") {
+    document.body.classList.toggle("dark-mode", isDark);
 
-    document.body.classList.add("dark-mode");
-
-    themeToggle.textContent = "☀️ Light Mode";
-
-} else {
-
-    themeToggle.textContent = "🌙 Dark Mode";
-}
-
-
-themeToggle.addEventListener("click", function () {
-
-    document.body.classList.toggle("dark-mode");
-
-    if (document.body.classList.contains("dark-mode")) {
-
-        themeToggle.textContent = "☀️ Light Mode";
-
-        localStorage.setItem("theme", "dark");
-
-    } else {
-
-        themeToggle.textContent = "🌙 Dark Mode";
-
-        localStorage.setItem("theme", "light");
+    if (themeToggleText) {
+        themeToggleText.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
     }
 
-});
+    if (themeToggle) {
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+    }
+}
+
+const savedTheme = localStorage.getItem("theme");
+applyTheme(savedTheme === "dark" ? "dark" : "light");
+
+if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+        const isDark = document.body.classList.contains("dark-mode");
+        const newTheme = isDark ? "light" : "dark";
+        applyTheme(newTheme);
+        localStorage.setItem("theme", newTheme);
+    });
+}
 
 
 /* =========================
@@ -101,14 +93,39 @@ themeToggle.addEventListener("click", function () {
 ========================= */
 
 const menuToggle = document.querySelector("#menu-toggle");
+const navMenu = document.querySelector("#nav-menu");
 
-const navMenu = document.querySelector("nav ul");
+function openMenu() {
+    if (!navMenu || !menuToggle) return;
+    navMenu.classList.add("active");
+    menuToggle.setAttribute("aria-expanded", "true");
+    menuToggle.setAttribute("aria-label", "Close menu");
+}
 
-menuToggle.addEventListener("click", function () {
+function closeMenu() {
+    if (!navMenu || !menuToggle) return;
+    navMenu.classList.remove("active");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open menu");
+}
 
-    navMenu.classList.toggle("active");
+if (menuToggle && navMenu) {
+    menuToggle.addEventListener("click", function () {
+        if (navMenu.classList.contains("active")) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
+    });
 
-});
+    // Escape key closes the menu (keyboard accessibility)
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && navMenu.classList.contains("active")) {
+            closeMenu();
+            menuToggle.focus();
+        }
+    });
+}
 
 
 /* =========================
@@ -116,34 +133,28 @@ menuToggle.addEventListener("click", function () {
 ========================= */
 
 const skillsSection = document.querySelector("#skills");
+const skillProgress = document.querySelectorAll(".skill-progress");
+let skillsAnimated = false;
 
-const skillProgress =
-    document.querySelectorAll(".skill-progress");
+function animateSkills() {
+    if (skillsAnimated || !skillsSection) return;
 
-
-window.addEventListener("scroll", function () {
-
-    const sectionPosition =
-        skillsSection.getBoundingClientRect().top;
-
-    const screenPosition =
-        window.innerHeight;
-
+    const sectionPosition = skillsSection.getBoundingClientRect().top;
+    const screenPosition = window.innerHeight;
 
     if (sectionPosition < screenPosition - 100) {
+        skillsAnimated = true;
 
         skillProgress.forEach(function (skill) {
-
-            const targetWidth =
-                skill.dataset.width;
-
+            const targetWidth = skill.dataset.width;
             skill.style.width = targetWidth;
-
         });
-
     }
+}
 
-});
+// Fires on load (for #skills anchor / tall screens) and on scroll
+window.addEventListener("load", animateSkills);
+window.addEventListener("scroll", animateSkills);
 
 
 /* =========================================================
@@ -167,9 +178,6 @@ const messageCount = document.querySelector("#message-count");
 const submitButton = document.querySelector("#contact-submit");
 const formSuccess = document.querySelector("#form-success");
 
-
-/* Your WhatsApp number */
-
 const whatsappNumber = "918814867940";
 
 
@@ -178,25 +186,17 @@ const whatsappNumber = "918814867940";
    ========================================================= */
 
 if (messageInput && messageCount) {
-
     messageInput.addEventListener("input", function () {
-
         const currentLength = messageInput.value.length;
-
-        messageCount.textContent =
-            `${currentLength} / 500`;
+        messageCount.textContent = `${currentLength} / 500`;
 
         if (currentLength >= 450) {
-
-            messageCount.style.color = "#e65100";
-
+            messageCount.style.color =
+                document.body.classList.contains("dark-mode") ? "#ffb300" : "#e65100";
         } else {
-
             messageCount.style.color = "";
         }
-
     });
-
 }
 
 
@@ -205,10 +205,7 @@ if (messageInput && messageCount) {
    ========================================================= */
 
 function isValidEmail(email) {
-
-    const emailPattern =
-        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailPattern.test(email);
 }
 
@@ -218,7 +215,6 @@ function isValidEmail(email) {
    ========================================================= */
 
 function clearFormErrors() {
-
     nameError.textContent = "";
     emailError.textContent = "";
     whatsappError.textContent = "";
@@ -238,148 +234,86 @@ function clearFormErrors() {
    FORM SUBMIT
    ========================================================= */
 
-contactForm.addEventListener("submit", function (event) {
+if (contactForm) {
+    contactForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        clearFormErrors();
 
-    event.preventDefault();
+        let isValid = true;
 
-    clearFormErrors();
+        /* ---------- NAME ---------- */
+        const name = nameInput.value.trim();
 
-    let isValid = true;
+        if (name === "") {
+            nameError.textContent = "Please enter your name.";
+            nameError.classList.add("form-error");
+            isValid = false;
+        } else if (name.length < 2) {
+            nameError.textContent = "Name must contain at least 2 characters.";
+            nameError.classList.add("form-error");
+            isValid = false;
+        }
 
+        /* ---------- EMAIL ---------- */
+        const email = emailInput.value.trim();
 
-    /* ---------- NAME ---------- */
+        if (email === "") {
+            emailError.textContent = "Please enter your email.";
+            emailError.classList.add("form-error");
+            isValid = false;
+        } else if (!isValidEmail(email)) {
+            emailError.textContent = "Please enter a valid email address.";
+            emailError.classList.add("form-error");
+            isValid = false;
+        }
 
-    const name = nameInput.value.trim();
+        /* ---------- CUSTOMER WHATSAPP ---------- */
+        let customerWhatsapp = whatsappInput.value.trim().replace(/\D/g, "");
 
-    if (name === "") {
+        // Handle accidentally pasted country code (e.g. "91" prefix on 12 digits)
+        if (customerWhatsapp.length === 12 && customerWhatsapp.startsWith("91")) {
+            customerWhatsapp = customerWhatsapp.slice(2);
+        }
 
-        nameError.textContent =
-            "Please enter your name.";
+        if (customerWhatsapp === "") {
+            whatsappError.textContent = "Please enter your WhatsApp number.";
+            whatsappError.classList.add("form-error");
+            isValid = false;
+        } else if (customerWhatsapp.length !== 10) {
+            whatsappError.textContent = "Please enter a valid 10-digit WhatsApp number.";
+            whatsappError.classList.add("form-error");
+            isValid = false;
+        }
 
-        nameError.classList.add("form-error");
+        /* ---------- MESSAGE ---------- */
+        const message = messageInput.value.trim();
 
-        isValid = false;
+        if (message === "") {
+            messageError.textContent = "Please enter your message.";
+            messageError.classList.add("form-error");
+            isValid = false;
+        } else if (message.length < 10) {
+            messageError.textContent = "Message must contain at least 10 characters.";
+            messageError.classList.add("form-error");
+            isValid = false;
+        }
 
-    } else if (name.length < 2) {
+        /* ---------- STOP IF INVALID ---------- */
+        if (!isValid) return;
 
-        nameError.textContent =
-            "Name must contain at least 2 characters.";
+        /* ---------- LOADING ---------- */
+        submitButton.disabled = true;
+        submitButton.classList.add("loading");
 
-        nameError.classList.add("form-error");
+        /* ---------- BUILD MESSAGE ---------- */
+        const customerWhatsappLink = `https://wa.me/91${customerWhatsapp}`;
 
-        isValid = false;
-    }
-
-
-    /* ---------- EMAIL ---------- */
-
-    const email = emailInput.value.trim();
-
-    if (email === "") {
-
-        emailError.textContent =
-            "Please enter your email.";
-
-        emailError.classList.add("form-error");
-
-        isValid = false;
-
-    } else if (!isValidEmail(email)) {
-
-        emailError.textContent =
-            "Please enter a valid email address.";
-
-        emailError.classList.add("form-error");
-
-        isValid = false;
-    }
-
-
-    /* ---------- CUSTOMER WHATSAPP ---------- */
-
-    const customerWhatsapp =
-        whatsappInput.value
-            .trim()
-            .replace(/\D/g, "");
-
-    if (customerWhatsapp === "") {
-
-        whatsappError.textContent =
-            "Please enter your WhatsApp number.";
-
-        whatsappError.classList.add("form-error");
-
-        isValid = false;
-
-    } else if (customerWhatsapp.length !== 10) {
-
-        whatsappError.textContent =
-            "Please enter a valid 10-digit WhatsApp number.";
-
-        whatsappError.classList.add("form-error");
-
-        isValid = false;
-    }
-
-
-    /* ---------- MESSAGE ---------- */
-
-    const message = messageInput.value.trim();
-
-    if (message === "") {
-
-        messageError.textContent =
-            "Please enter your message.";
-
-        messageError.classList.add("form-error");
-
-        isValid = false;
-
-    } else if (message.length < 10) {
-
-        messageError.textContent =
-            "Message must contain at least 10 characters.";
-
-        messageError.classList.add("form-error");
-
-        isValid = false;
-    }
-
-
-    /* ---------- STOP IF INVALID ---------- */
-
-    if (!isValid) {
-        return;
-    }
-
-
-    /* =====================================================
-       LOADING
-       ===================================================== */
-
-    submitButton.disabled = true;
-
-    submitButton.classList.add("loading");
-
-
-    /* =====================================================
-       CUSTOMER WHATSAPP LINK
-       ===================================================== */
-
-    const customerWhatsappLink =
-        `https://wa.me/91${customerWhatsapp}`;
-
-
-    /* =====================================================
-       MESSAGE TO YOUR WHATSAPP
-       ===================================================== */
-
-    const whatsappMessage =
-`Hello Sunil,
+        const whatsappMessage =
+            `Hello Sunil,
 
 I want to contact you through your portfolio.
 
-👤 CUSTOMER DETAILS
+👤 YOUR DETAILS
 -------------------------
 
 Name: ${name}
@@ -399,139 +333,77 @@ ${message}
 -------------------------
 Sent from Sunil Portfolio`;
 
+        const whatsappURL =
+            `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
-    /* =====================================================
-       YOUR WHATSAPP URL
-       ===================================================== */
-
-    const whatsappURL =
-        `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-            whatsappMessage
-        )}`;
-
-
-    /* =====================================================
-       OPEN YOUR WHATSAPP
-       ===================================================== */
-
-    setTimeout(function () {
-
-        submitButton.disabled = false;
-
-        submitButton.classList.remove("loading");
-
-
-        window.open(
-            whatsappURL,
-            "_blank",
-            "noopener,noreferrer"
-        );
-
-
-        /* ---------- SUCCESS ---------- */
-
-        formSuccess.textContent =
-            "✅ WhatsApp is opening with the customer details.";
-
-        formSuccess.classList.add("show");
-
-
-        /* ---------- RESET ---------- */
-
-        contactForm.reset();
-
-        messageCount.textContent = "0 / 500";
-
-        messageCount.style.color = "";
-
-
-        /* ---------- HIDE SUCCESS ---------- */
-
+        /* ---------- OPEN WHATSAPP ---------- */
         setTimeout(function () {
+            submitButton.disabled = false;
+            submitButton.classList.remove("loading");
 
-            formSuccess.classList.remove("show");
+            window.open(whatsappURL, "_blank", "noopener,noreferrer");
 
-        }, 5000);
+            formSuccess.textContent = "✅ WhatsApp is opening with your details.";
+            formSuccess.classList.add("show");
 
-    }, 700);
+            contactForm.reset();
+            messageCount.textContent = "0 / 500";
+            messageCount.style.color = "";
 
-});
+            setTimeout(function () {
+                formSuccess.classList.remove("show");
+            }, 5000);
+        }, 300);
+    });
+}
+
+
 /* =========================
    Scroll To Top
 ========================= */
 
-const scrollTopButton =
-    document.querySelector("#scroll-top");
+const scrollTopButton = document.querySelector("#scroll-top");
 
-
-window.addEventListener("scroll", function () {
-
-    if (window.scrollY > 400) {
-
-        scrollTopButton.classList.add("show");
-
-    } else {
-
-        scrollTopButton.classList.remove("show");
-    }
-
-});
-
-
-scrollTopButton.addEventListener("click", function () {
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
+if (scrollTopButton) {
+    window.addEventListener("scroll", function () {
+        if (window.scrollY > 400) {
+            scrollTopButton.classList.add("show");
+        } else {
+            scrollTopButton.classList.remove("show");
+        }
     });
 
-});
+    scrollTopButton.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+}
 
 
 /* =========================
    Active Navbar Link
 ========================= */
 
-const sections =
-    document.querySelectorAll("section");
-
-const navLinks =
-    document.querySelectorAll("nav ul li a");
-
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll("#nav-menu a");
 
 window.addEventListener("scroll", function () {
-
     let currentSection = "";
 
-
     sections.forEach(function (section) {
-
-        const sectionTop =
-            section.offsetTop;
+        const sectionTop = section.offsetTop;
 
         if (window.scrollY >= sectionTop - 200) {
-
-            currentSection =
-                section.getAttribute("id");
+            currentSection = section.getAttribute("id");
         }
-
     });
-
 
     navLinks.forEach(function (link) {
-
         link.classList.remove("active");
 
-        if (
-            link.getAttribute("href") ===
-            "#" + currentSection
-        ) {
-
+        if (link.getAttribute("href") === "#" + currentSection) {
             link.classList.add("active");
         }
-
     });
-
 });
 
 
@@ -539,27 +411,23 @@ window.addEventListener("scroll", function () {
    Mobile Menu Auto Close
 ========================= */
 
-const mobileNavLinks =
-    document.querySelectorAll("nav ul li a");
-
-
-mobileNavLinks.forEach(function (link) {
-
-    link.addEventListener("click", function () {
-
-        navMenu.classList.remove("active");
-
+if (navMenu) {
+    navMenu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            if (navMenu.classList.contains("active")) {
+                closeMenu();
+            }
+        });
     });
-
-});
+}
 
 
 /* =========================
    Current Year
 ========================= */
 
-const currentYear =
-    document.querySelector("#current-year");
+const currentYear = document.querySelector("#current-year");
 
-currentYear.textContent =
-    new Date().getFullYear();
+if (currentYear) {
+    currentYear.textContent = new Date().getFullYear();
+}
