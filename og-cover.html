@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OG Cover — Sunil Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    width: 1200px;
+    height: 630px;
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #e65100 0%, #ff8f00 50%, #ffca28 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 80px;
+    gap: 60px;
+}
+
+/* Decorative stars */
+body::before {
+    content: "✦";
+    position: absolute;
+    top: 40px;
+    right: 480px;
+    color: #fff;
+    font-size: 42px;
+    opacity: 0.35;
+}
+
+body::after {
+    content: "✦";
+    position: absolute;
+    bottom: 60px;
+    left: 60px;
+    color: #fff;
+    font-size: 30px;
+    opacity: 0.3;
+}
+
+/* Left: text content */
+.content {
+    flex: 1;
+    color: #ffffff;
+    position: relative;
+    z-index: 1;
+}
+
+.hello {
+    font-size: 28px;
+    font-weight: 600;
+    opacity: 0.9;
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+}
+
+.name {
+    font-size: 104px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2px;
+    margin-bottom: 8px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.role {
+    font-size: 44px;
+    font-weight: 700;
+    margin-bottom: 28px;
+    color: #fff8e1;
+}
+
+.divider {
+    width: 80px;
+    height: 6px;
+    background: #ffffff;
+    border-radius: 10px;
+    margin-bottom: 24px;
+    opacity: 0.85;
+}
+
+.tech {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    opacity: 0.95;
+    margin-bottom: 36px;
+}
+
+.url {
+    display: inline-block;
+    padding: 12px 24px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 30px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 0.3px;
+    backdrop-filter: blur(10px);
+}
+
+/* Right: profile image with double border */
+.photo-wrap {
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.photo {
+    width: 320px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 10px solid #ffffff;
+    box-shadow:
+        0 0 0 8px #ffe082,
+        0 0 0 16px #ffffff,
+        0 20px 60px rgba(0, 0, 0, 0.35);
+    display: block;
+}
+</style>
+</head>
+<body>
+
+    <div class="content">
+        <div class="hello">Hello, I'm</div>
+        <div class="name">Sunil</div>
+        <div class="role">Frontend Developer</div>
+        <div class="divider"></div>
+        <div class="tech">HTML · CSS · JavaScript</div>
+        <div class="url">cscahulana-lab.github.io/sunil-portfolio</div>
+    </div>
+
+    <div class="photo-wrap">
+        <img class="photo"
+             src="images/sunil.jpeg"
+             alt="Sunil — Frontend Developer">
+    </div>
+
+</body>
+</html>
