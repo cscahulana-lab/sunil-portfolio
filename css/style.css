@@ -38,24 +38,20 @@
     flex-shrink: 0;
 }
 
-/* Ghost button को explicit color (कहीं inherit न हो जाए) */
-.btn-ghost {
-    background: transparent;
-    color: #3e2723;
-    border: 2px outset #6d4c41;
-}
-
-.btn-ghost:hover {
-    background: #3e2723;
-    color: #ffffff;
-    border-style: solid;
-}
-
 /* About + Skills section content centered */
 #about,
 #skills {
     align-items: center;
     text-align: center;
+}
+.hero-buttons .resume-btn {
+    color: var(--brown);
+    opacity: 1;
+    visibility: visible;
+}
+
+body.dark-mode .hero-buttons .resume-btn {
+    color: #b8c0cc;
 }
 
 #about h2,
