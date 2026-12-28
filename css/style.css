@@ -242,7 +242,7 @@ section h2::after {
    ========================================================= */
 
 #home {
-    min-height: 88vh;
+    min-height: 48px;
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -309,7 +309,17 @@ section h2::after {
     margin-bottom: 30px;
     color: var(--brown-light);
 }
+/* Typing cursor */
+#typing-text::after {
+    content: "|";
+    margin-left: 2px;
+    color: var(--primary);
+    animation: blinkCursor 0.8s step-end infinite;
+}
 
+@keyframes blinkCursor {
+    50% { opacity: 0; }
+}
 
 /* =========================================================
    9. HERO BUTTONS — BUTTON SYSTEM
@@ -679,7 +689,7 @@ section h2::after {
     display: grid;
     grid-template-columns: 0.8fr 1.2fr;
     gap: 30px;
-    align-items: stretch;
+    align-items: start;
 }
 
 
@@ -747,7 +757,7 @@ section h2::after {
     align-items: flex-start;
     gap: 12px;
     padding: 18px;
-    margin-top: auto;
+    margin-top: 0;
     border-radius: 18px;
     background: linear-gradient(135deg, #fff8e1, #ffecb3);
     border: 2px solid #ffd54f;
@@ -1703,7 +1713,21 @@ body.dark-mode #scroll-top {
         max-width: 100%;
         padding: 0;
     }
+#about,
+#skills {
+    align-items: center;
+}
 
+#about h2,
+#skills h2 {
+    text-align: center;
+}
+
+#about h2::after,
+#skills h2::after {
+    margin-left: auto;
+    margin-right: auto;
+}
     .contact-links {
         flex-direction: column;
     }
