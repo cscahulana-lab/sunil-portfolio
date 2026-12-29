@@ -152,7 +152,14 @@ if (skillsSection && skillProgress.length) {
 
     skillsObserver.observe(skillsSection);
 }
-
+/* Fallback: agar observer der se fire ho (full-page screenshot / fast load) */
+window.addEventListener("load", function () {
+    setTimeout(function () {
+        document.querySelectorAll(".skill-progress").forEach(function (bar) {
+            bar.classList.add("visible");
+        });
+    }, 700);
+});
 
 /* =========================================================
    WHATSAPP CONTACT FORM
