@@ -402,38 +402,57 @@ section h2::after {
 
 
 /* =========================================================
-   9. HERO IMAGE — DOUBLE BORDER
+   9. HERO IMAGE — PNG CUTOUT (3D, NO BORDER)
    ========================================================= */
 
 .hero-image {
-    flex: 0 0 310px;
+    position: relative;
+    flex: 0 0 340px;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-end;
     animation: heroRight 0.9s ease;
 }
 
-.hero-image img {
-    width: 280px;
-    height: 280px;
-    object-fit: cover;
+/* Floor shadow under the person — gives grounded 3D look */
+.hero-image::after {
+    content: "";
+    position: absolute;
+    bottom: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 68%;
+    height: 20px;
+    background: radial-gradient(ellipse at center,
+                rgba(62, 39, 35, 0.30) 0%,
+                rgba(62, 39, 35, 0.10) 45%,
+                transparent 75%);
     border-radius: 50%;
-    border: 6px solid #ffffff;
-    box-shadow:
-        0 0 0 4px var(--primary),
-        0 0 0 8px var(--secondary),
-        0 12px 35px rgba(255, 143, 0, 0.35);
-    transition: 0.4s ease;
+    filter: blur(4px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero-image img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    display: block;
+    /* NO border, NO border-radius — PNG keeps its own cutout shape */
+    filter:
+        drop-shadow(0 18px 18px rgba(62, 39, 35, 0.28))
+        drop-shadow(0 6px 10px rgba(255, 143, 0, 0.18));
+    transition: transform 0.4s ease, filter 0.4s ease;
 }
 
 .hero-image img:hover {
-    transform: scale(1.05) rotate(2deg);
-    box-shadow:
-        0 0 0 4px var(--primary),
-        0 0 0 8px var(--secondary),
-        0 18px 45px rgba(255, 143, 0, 0.45);
+    transform: translateY(-8px) scale(1.03);
+    filter:
+        drop-shadow(0 26px 26px rgba(62, 39, 35, 0.32))
+        drop-shadow(0 10px 18px rgba(255, 143, 0, 0.26));
 }
-
 
 /* =========================================================
    10. ABOUT & SKILLS — CENTERED LAYOUT
@@ -1261,22 +1280,26 @@ body.dark-mode .hero-description {
 }
 
 body.dark-mode .hero-image img {
-    border-color: #161b22;
-    box-shadow:
-        0 0 0 4px #ff9800,
-        0 0 0 8px #ffc107,
-        0 10px 30px rgba(0, 0, 0, 0.65),
-        0 0 18px rgba(255, 152, 0, 0.15);
+    filter:
+        drop-shadow(0 18px 20px rgba(0, 0, 0, 0.65))
+        drop-shadow(0 0 22px rgba(255, 152, 0, 0.22));
 }
 
 body.dark-mode .hero-image img:hover {
-    box-shadow:
-        0 0 0 4px #ff9800,
-        0 0 0 8px #ffc107,
-        0 16px 42px rgba(0, 0, 0, 0.75),
-        0 0 22px rgba(255, 152, 0, 0.22);
+    filter:
+        drop-shadow(0 26px 28px rgba(0, 0, 0, 0.75))
+        drop-shadow(0 0 30px rgba(255, 152, 0, 0.32));
 }
 
+body.dark-mode .hero-image::after {
+    background: radial-gradient(ellipse at center,
+                rgba(0, 0, 0, 0.55) 0%,
+                rgba(0, 0, 0, 0.18) 45%,
+                transparent 75%);
+}
+.hero-image img:hover {
+    transform: translateY(-8px) scale(1.03) rotate(-2deg);
+}
 
 /* =========================================================
    26. DARK MODE — BUTTONS
@@ -1752,26 +1775,21 @@ body.dark-mode #scroll-top {
     }
 
     .hero-image {
-        flex: none;
-    }
+    flex: none;
+    width: 100%;
+    max-width: 240px;
+}
 
-    .hero-image img {
-        width: 190px;
-        height: 190px;
-        border-width: 4px;
-        box-shadow:
-            0 0 0 3px var(--primary),
-            0 0 0 6px var(--secondary),
-            0 12px 35px rgba(255, 143, 0, 0.35);
-    }
+.hero-image img {
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+}
 
-    body.dark-mode .hero-image img {
-        box-shadow:
-            0 0 0 3px #ff9800,
-            0 0 0 6px #ffc107,
-            0 10px 30px rgba(0, 0, 0, 0.65),
-            0 0 18px rgba(255, 152, 0, 0.15);
-    }
+.hero-image::after {
+    bottom: -10px;
+    height: 14px;
+}
 
     /* Headings */
     #about h2,
@@ -1894,10 +1912,14 @@ body.dark-mode #scroll-top {
         font-size: 22px;
     }
 
-    .hero-image img {
-        width: 165px;
-        height: 165px;
-    }
+    .hero-image {
+    max-width: 200px;
+}
+
+.hero-image img {
+    max-width: 200px;
+    height: auto;
+}
 
     section {
         padding: 55px 5%;
