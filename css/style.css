@@ -412,7 +412,7 @@ section h2::after {
     justify-content: center;
     align-items: flex-end;
     animation: heroRight 0.9s ease;
-   top: 175px;
+   top: 100px;
 }
 
 /* Floor shadow under the person — gives grounded 3D look */
