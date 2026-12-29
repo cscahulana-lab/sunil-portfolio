@@ -412,6 +412,7 @@ section h2::after {
     justify-content: center;
     align-items: flex-end;
     animation: heroRight 0.9s ease;
+   top: 175px;
 }
 
 /* Floor shadow under the person — gives grounded 3D look */
@@ -449,7 +450,6 @@ section h2::after {
 }
 
 .hero-image img:hover {
-    transform: translateY(-8px) scale(1.03);
     filter:
         drop-shadow(0 26px 26px rgba(62, 39, 35, 0.32))
         drop-shadow(0 10px 18px rgba(255, 143, 0, 0.26));
@@ -1297,9 +1297,6 @@ body.dark-mode .hero-image::after {
                 rgba(0, 0, 0, 0.55) 0%,
                 rgba(0, 0, 0, 0.18) 45%,
                 transparent 75%);
-}
-.hero-image img:hover {
-    transform: translateY(-8px) scale(1.03) rotate(-2deg);
 }
 
 /* =========================================================
