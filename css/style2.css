@@ -706,7 +706,10 @@ section h2::after {
     background:
         radial-gradient(circle at 80% 20%, rgba(255, 213, 79, 0.25), transparent 45%),
         linear-gradient(180deg, #ffffff 0%, #fffaf0 100%);
+       align-items: center;
+    text-align: center;
 }
+#projects h2::after { margin-left: auto; margin-right: auto; }
 
 .projects-container {
     display: grid;
@@ -1784,6 +1787,8 @@ body.dark-mode .footer-social a:hover {
     .hero-image::before {
         width: 290px;
         height: 290px;
+       margin-left: -145px;   /* half of 290 */
+        margin-top: -155px;
     }
 
     .hero-image img {
@@ -1900,6 +1905,8 @@ body.dark-mode .footer-social a:hover {
     .hero-image::before {
         width: 250px;
         height: 250px;
+       margin-left: -125px;   /* half of 250 */
+        margin-top: -135px;
     }
 
     .hero-image img {
@@ -1993,6 +2000,8 @@ body.dark-mode .footer-social a:hover {
         max-width: 200px;
         width: 200px;
         height: 200px;
+       margin-left: -100px;   /* half of 200 */
+        margin-top: -110px;
     }
 
     .hero-image img {
