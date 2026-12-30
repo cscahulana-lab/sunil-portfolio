@@ -89,7 +89,29 @@ if (themeToggle) {
         localStorage.setItem("theme", newTheme);
     });
 }
+document.addEventListener("DOMContentLoaded", () => {
+    const resumeBtn = document.getElementById("resume-download-btn");
 
+    if (resumeBtn) {
+        resumeBtn.addEventListener("click", (e) => {
+            e.preventDefault(); // Direct download / navigation rokein
+
+            const confirmed = window.confirm(
+                "Kya aap Sunil ka resume (PDF) download karna chahte hain?"
+            );
+
+            if (!confirmed) return;
+
+            const fileUrl = resumeBtn.getAttribute("href");
+            const tempLink = document.createElement("a");
+            tempLink.href = fileUrl;
+            tempLink.setAttribute("download", "Sunil-Resume.pdf");
+            document.body.appendChild(tempLink);
+            tempLink.click();
+            document.body.removeChild(tempLink);
+        });
+    }
+});
 
 /* =========================
    Mobile Menu
