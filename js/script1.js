@@ -270,7 +270,7 @@ function clearError(field, errorEl) {
     if (reduceMotion) return;
 
     const symbols = ["✦", "✧", "❖", "✺", "☬", "•", "✦"];
-    const count = 22;
+    const count = 24;
 
     for (let i = 0; i < count; i++) {
         const p = document.createElement("span");
@@ -281,8 +281,8 @@ function clearError(field, errorEl) {
         p.style.top = `${Math.random() * 100}vh`;
         p.style.fontSize = `${12 + Math.random() * 18}px`;
         p.style.animationDuration = `${14 + Math.random() * 18}s`;
-        p.style.animationDelay = `${-Math.random() * 25}s`;
-        p.style.opacity = `${0.35 + Math.random() * 0.45}`;
+        p.style.animationDelay = `${-Math.random() * 22}s`;
+        // p.style.opacity = `${0.35 + Math.random() * 0.45}`;
 
         document.body.appendChild(p);
     }
