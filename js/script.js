@@ -89,29 +89,7 @@ if (themeToggle) {
         localStorage.setItem("theme", newTheme);
     });
 }
-document.addEventListener("DOMContentLoaded", () => {
-    const resumeBtn = document.getElementById("resume-download-btn");
 
-    if (resumeBtn) {
-        resumeBtn.addEventListener("click", (e) => {
-            e.preventDefault(); // Direct download / navigation rokein
-
-            const confirmed = window.confirm(
-                "Kya aap Sunil ka resume (PDF) download karna chahte hain?"
-            );
-
-            if (!confirmed) return;
-
-            const fileUrl = resumeBtn.getAttribute("href");
-            const tempLink = document.createElement("a");
-            tempLink.href = fileUrl;
-            tempLink.setAttribute("download", "Sunil-Resume.pdf");
-            document.body.appendChild(tempLink);
-            tempLink.click();
-            document.body.removeChild(tempLink);
-        });
-    }
-});
 
 /* =========================
    Mobile Menu
@@ -477,4 +455,92 @@ const currentYear = document.querySelector("#current-year");
 
 if (currentYear) {
     currentYear.textContent = new Date().getFullYear();
+}
+
+
+
+/* =========================
+   Resume Download Modal
+========================= */
+
+const resumeBtn = document.getElementById("resume-download-btn");
+const resumeModal = document.getElementById("resume-modal");
+const modalCancel = document.getElementById("modal-cancel");
+const modalConfirm = document.getElementById("modal-confirm");
+
+function openResumeModal() {
+    if (!resumeModal) return;
+    resumeModal.hidden = false;
+    requestAnimationFrame(() => {
+        resumeModal.classList.add("show");
+    });
+    if (modalConfirm) modalConfirm.focus();
+}
+
+function closeResumeModal() {
+    if (!resumeModal) return;
+    resumeModal.classList.remove("show");
+    setTimeout(() => {
+        resumeModal.hidden = true;
+    }, 250);
+    if (resumeBtn) resumeBtn.focus();
+}
+
+async function triggerResumeDownload(fileUrl) {
+    try {
+        const response = await fetch(fileUrl);
+        if (!response.ok) throw new Error("Network error");
+
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
+
+        const tempLink = document.createElement("a");
+        tempLink.href = blobUrl;
+        tempLink.download = "Sunil-Resume.pdf";
+        document.body.appendChild(tempLink);
+        tempLink.click();
+        tempLink.remove();
+
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+    } catch (err) {
+        const tempLink = document.createElement("a");
+        tempLink.href = fileUrl;
+        tempLink.download = "Sunil-Resume.pdf";
+        document.body.appendChild(tempLink);
+        tempLink.click();
+        tempLink.remove();
+    }
+}
+
+if (resumeBtn && resumeModal) {
+    resumeBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        openResumeModal();
+    });
+
+    if (modalCancel) {
+        modalCancel.addEventListener("click", closeResumeModal);
+    }
+
+    if (modalConfirm) {
+        modalConfirm.addEventListener("click", () => {
+            const fileUrl = resumeBtn.getAttribute("href");
+            closeResumeModal();
+            triggerResumeDownload(fileUrl);
+        });
+    }
+
+    // Modal ke bahar (overlay par) click karne se close ho
+    resumeModal.addEventListener("click", (e) => {
+        if (e.target === resumeModal) {
+            closeResumeModal();
+        }
+    });
+
+    // Escape key se close ho
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !resumeModal.hidden) {
+            closeResumeModal();
+        }
+    });
 }
