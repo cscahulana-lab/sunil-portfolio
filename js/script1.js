@@ -269,8 +269,8 @@ function clearError(field, errorEl) {
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) return;
 
-    const symbols = ["✦", "✧", "❖", "•", "✦"];
-    const count = 16;
+    const symbols = ["✦", "✧", "❖", "✺", "☬", "•", "✦"];
+    const count = 22;
 
     for (let i = 0; i < count; i++) {
         const p = document.createElement("span");
@@ -278,9 +278,11 @@ function clearError(field, errorEl) {
         p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
 
         p.style.left = `${Math.random() * 100}vw`;
-        p.style.fontSize = `${10 + Math.random() * 16}px`;
-        p.style.animationDuration = `${12 + Math.random() * 16}s`;
-        p.style.animationDelay = `${-Math.random() * 20}s`;
+        p.style.top = `${Math.random() * 100}vh`;
+        p.style.fontSize = `${12 + Math.random() * 18}px`;
+        p.style.animationDuration = `${14 + Math.random() * 18}s`;
+        p.style.animationDelay = `${-Math.random() * 25}s`;
+        p.style.opacity = `${0.35 + Math.random() * 0.45}`;
 
         document.body.appendChild(p);
     }
