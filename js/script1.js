@@ -1,5 +1,5 @@
 /* =========================================================
-   SUNIL PORTFOLIO — SCRIPT (3D DIVINE EDITION)
+   SUNIL PORTFOLIO — SCRIPT (3D DIVINE + MODAL)
    ========================================================= */
 
 "use strict";
@@ -13,7 +13,8 @@ const CONFIG = {
     ],
     whatsappNumber: "918814867940",
     themeStorageKey: "theme",
-    scrollTopThreshold: 400
+    scrollTopThreshold: 400,
+    resumePath: "files/Sunil-Resume.pdf"
 };
 
 const dom = {
@@ -40,7 +41,11 @@ const dom = {
     sections: document.querySelectorAll("section"),
     navLinks: document.querySelectorAll("#nav-menu a"),
     currentYear: document.querySelector("#current-year"),
-    heroImage: document.querySelector(".hero-image")
+    heroImage: document.querySelector(".hero-image"),
+    resumeBtn: document.querySelector("#resume-download-btn"),
+    resumeModal: document.querySelector("#resume-modal"),
+    modalCancel: document.querySelector("#modal-cancel"),
+    modalConfirm: document.querySelector("#modal-confirm")
 };
 
 /* =========================================================
@@ -204,7 +209,6 @@ function clearError(field, errorEl) {
 
     observer.observe(section);
 
-    // Fallback: full-page screenshot / fast scroll
     window.addEventListener("load", () => {
         setTimeout(() => {
             bars.forEach((bar) => bar.classList.add("visible"));
@@ -213,7 +217,7 @@ function clearError(field, errorEl) {
 })();
 
 /* =========================================================
-   6. 3D MOUSE TILT (Hero + Cards + Skills + Form)
+   6. 3D MOUSE TILT
    ========================================================= */
 
 (function init3DTilt() {
@@ -248,7 +252,6 @@ function clearError(field, errorEl) {
         });
     });
 
-    // Hero portrait subtle 3D parallax
     const hero = dom.heroImage;
     const heroImg = hero ? hero.querySelector("img") : null;
     if (hero && heroImg) {
@@ -261,7 +264,7 @@ function clearError(field, errorEl) {
 })();
 
 /* =========================================================
-   7. DIVINE FLOATING PARTICLES (Auto injected)
+   7. DIVINE FLOATING PARTICLES
    ========================================================= */
 
 (function initDivineParticles() {
@@ -282,14 +285,73 @@ function clearError(field, errorEl) {
         p.style.fontSize = `${12 + Math.random() * 18}px`;
         p.style.animationDuration = `${14 + Math.random() * 18}s`;
         p.style.animationDelay = `${-Math.random() * 22}s`;
-        // p.style.opacity = `${0.35 + Math.random() * 0.45}`;
 
         document.body.appendChild(p);
     }
 })();
 
 /* =========================================================
-   8. CONTACT FORM (WhatsApp)
+   8. RESUME DOWNLOAD MODAL (NEW)
+   ========================================================= */
+
+(function initResumeModal() {
+    const btn = dom.resumeBtn;
+    const modal = dom.resumeModal;
+    const cancelBtn = dom.modalCancel;
+    const confirmBtn = dom.modalConfirm;
+
+    if (!btn || !modal) return;
+
+    function openModal() {
+        modal.hidden = false;
+        document.body.style.overflow = "hidden";
+        if (confirmBtn) confirmBtn.focus();
+    }
+
+    function closeModal() {
+        modal.hidden = true;
+        document.body.style.overflow = "";
+        btn.focus();
+    }
+
+    function downloadResume() {
+        const link = document.createElement("a");
+        link.href = CONFIG.resumePath;
+        link.download = "Sunil-Resume.pdf";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        closeModal();
+    }
+
+    btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        openModal();
+    });
+
+    if (cancelBtn) {
+        cancelBtn.addEventListener("click", closeModal);
+    }
+
+    if (confirmBtn) {
+        confirmBtn.addEventListener("click", downloadResume);
+    }
+
+    // Click outside modal box closes it
+    modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+    });
+
+    // Escape key closes modal
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !modal.hidden) {
+            closeModal();
+        }
+    });
+})();
+
+/* =========================================================
+   9. CONTACT FORM (WhatsApp)
    ========================================================= */
 
 (function initContactForm() {
@@ -456,7 +518,7 @@ Sent from Sunil Portfolio`;
 })();
 
 /* =========================================================
-   9. SCROLL TO TOP
+   10. SCROLL TO TOP
    ========================================================= */
 
 (function initScrollTop() {
@@ -476,7 +538,7 @@ Sent from Sunil Portfolio`;
 })();
 
 /* =========================================================
-   10. ACTIVE NAV LINK
+   11. ACTIVE NAV LINK
    ========================================================= */
 
 (function initActiveNavLink() {
@@ -507,7 +569,7 @@ Sent from Sunil Portfolio`;
 })();
 
 /* =========================================================
-   11. CURRENT YEAR
+   12. CURRENT YEAR
    ========================================================= */
 
 (function initCurrentYear() {
